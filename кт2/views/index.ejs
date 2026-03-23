@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>XSS Lab</title>
+</head>
+<body>
+  <% if (isVuln) { %>
+    <h1>Vulnerable Comments (XSS Test)</h1>
+    <form action="/vuln/comment" method="POST">
+      <textarea name="text" required></textarea>
+      <button type="submit">Submit</button>
+    </form>
+    <div>
+      <% comments.forEach(c => { %>
+        <div><%- c %></div>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <h1>Secure Comments</h1>
+    <form action="/comment" method="POST">
+      <textarea name="text" required maxlength="200"></textarea>
+      <button type="submit">Submit</button>
+    </form>
+    <div>
+      <% comments.forEach(c => { %>
+        <div><%= c %></div>
+      <% }) %>
+    </div>
+  <% } %>
+</body>
+</html>

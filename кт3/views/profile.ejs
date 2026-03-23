@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Profile</title>
+</head>
+<body>
+  <h1>Profile</h1>
+  <p>Current email: <%= email %></p>
+  
+  <h2>Secure Update</h2>
+  <form action="/update-email" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="email" name="email" required>
+    <button type="submit">Update</button>
+  </form>
+
+  <h2>Vulnerable Update (For testing)</h2>
+  <form action="/vuln/update-email" method="POST">
+    <input type="email" name="email" required>
+    <button type="submit">Update Vulnerable</button>
+  </form>
+</body>
+</html>
